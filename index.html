@@ -611,7 +611,7 @@ body.en .brand b{letter-spacing:.02em}
 #jlpet{position:fixed;right:24px;bottom:24px;z-index:95;display:flex;flex-direction:column;
   align-items:flex-end;gap:10px;font-family:var(--sans);-webkit-tap-highlight-color:transparent}
 
-#jlpet .jlp-bub{position:absolute;right:0;bottom:calc(100% + 12px);max-width:238px;white-space:pre-line;background:#fff;
+#jlpet .jlp-bub{position:absolute;right:0;bottom:calc(100% + 12px);width:238px;white-space:pre-line;background:#fff;
   border:1px solid var(--line);color:var(--ink2);font-size:12.5px;line-height:1.72;
   padding:10px 22px 10px 13px;box-shadow:0 14px 30px -20px rgba(18,58,90,.75);
   opacity:0;transform:translateY(6px);visibility:hidden;transition:opacity .2s,transform .2s;pointer-events:none}
@@ -707,7 +707,7 @@ body.en .brand b{letter-spacing:.02em}
   .jlp-mas{width:108px;height:108px}
   .jlp-dot{right:14px;top:13px}
   .jlp-panel{width:min(248px,calc(100vw - 30px))}
-  #jlpet .jlp-bub{max-width:196px;font-size:12px;line-height:1.66;padding:9px 11px}
+  #jlpet .jlp-bub{width:min(232px,calc(100vw - 34px));font-size:12px;line-height:1.66;padding:9px 11px}
 }
 
 </style>
@@ -2010,7 +2010,7 @@ window.JLP_POSE={sit:"data:image/webp;base64,UklGRvBMAABXRUJQVlA4WAoAAAAQAAAAUwE
   var ROLES = {
     checker: {
       title: '核验员 · 查收录、查风险',
-      hello: '我是侃侃，侃刊的侃。查收录、看高危榜、对增停清单，都可以交给我。',
+      hello: '我是水獭侃侃，本站唯一的非人类员工。不评审、不催稿、不问你几区——只帮你看这刊还敢不敢投。',
       acts: [
         {t:'查一本期刊的收录', k:'检索', pose:'magnify',
          say:'在检索框输入刊名、ISSN 或出版社，就能看到收录状态和风险分。', fn: focusSearch},
@@ -2109,54 +2109,55 @@ window.JLP_POSE={sit:"data:image/webp;base64,UklGRvBMAABXRUJQVlA4WAoAAAAQAAAAUwE
     if(was) act('sit', 60);
   }
 
-  /* ---------- 俏皮话：自动冒泡 ---------- */
+  /* ---------- 黑鸡汤：自动冒泡 ---------- */
   var QUIPS = {
     common: [
-      '你改的不是语法，是别人读你时的耐心。',
-      '一稿改到第八遍，第八遍才像自己写的。',
-      '审稿人也有 deadline，他也慌。',
-      '实验失败不叫失败，叫排除了一种可能。',
-      '你不是效率低，是这活儿本来就重。',
-      '“不适合本刊”通常真的只是不适合本刊。',
-      '二区三区都有人在认真做研究，别让分区定义你。',
-      '参考文献列了四十七条，你真正信的可能只有三条。',
-      '数据跑通那一秒，比什么节日都值得庆祝。',
-      '投稿系统转圈的时候，正好去接杯水。',
-      '摘要写不顺，往往是结论还没想清楚。',
-      '你不是拖延，你是在等一个不用回消息的下午。',
-      '导师说“再看看”，意思是他也有点拿不准。',
-      '版面费很贵，但贵不过你熬的那些夜。',
-      '同门发了顶刊，你还在跑数据——只是节奏不同。',
-      '好多研究，都是凌晨两点突然想通的。',
-      '图改了六版，最后用的还是第一版。',
-      '被要求“补充实验”的时候，先深呼吸三次。',
-      '会写论文的人，也得会写“暂不修改”。',
-      '你现在卡住的那段，半年后会是最好写的一段。',
-      '别把“还没发”当成“没做成”。',
-      '查刊半小时，可能省掉返修三个月。',
-      '写不出来就去洗个碗，灵感常在手上。',
-      '你比自己以为的更能熬，但也别太能熬。',
-      '今天实在不想写，那就明天再写。',
-      '先把刊定下来，剩下的都好说。'
+      '发了的不一定好，没发的肯定还在改。',
+      '你的论文在等审稿人，审稿人在等下班。',
+      '三年实验，结论是“尚需进一步研究”。',
+      '影响因子是别人的，焦虑是自己的。',
+      '你不是没有成果，你是有好几篇“在投”。',
+      '白天改论文，晚上怀疑人生，两班倒。',
+      '拒稿，其实是编辑帮你省版面费。',
+      '学术圈最公平的一点：谁都得改到第八遍。',
+      '你的创新点是“填补空白”，空白是因为没人愿意做。',
+      '开题时说“很有意义”，答辩时说“后续可深入”。',
+      '别人的 preprint 已经见刊，你的见刊还在 preprint。',
+      '组会上说“进展顺利”，意思是顺利活到了今天。',
+      '那个 Under Review，是当代最长情的陪伴。',
+      '你不是在写论文，是在写一份给审稿人的检讨。',
+      '论文投出去那天，才是焦虑的生日。',
+      '自己引自己，是学术版的自言自语。',
+      '别人一天写三千字，你一天删三千字。',
+      '你这篇最大的贡献，是证明这条路走不通。',
+      '毕业要求两篇，你写了两版简历。',
+      '熬夜改稿时值得庆幸：至少还有个 deadline 陪你。',
+      '分区是你的 KPI，不是你的墓志铭。',
+      '“已录用”三个字，比什么情话都好听。',
+      '你的实验重复性很好：每次都不成功。',
+      '学术会议最好吃的部分，是茶歇。',
+      '你不是拖延，你是在等灵感——灵感在等你毕业。',
+      '投稿像买彩票，只是彩票不会让你改六遍。',
+      '同行评议的意思是：同行都很忙。'
     ],
     '#/': [
-      '先查收录，再谈梦想。',
-      '不确定能不能投？搜一下 ISSN 就知道。',
-      '别盲投，先看一眼风险分。'
+      '先查收录，再谈梦想——梦想比较贵。',
+      '不确定能不能投？搜 ISSN 比问导师快。',
+      '别盲投，盲投的人现在都在等二审。'
     ],
     '#/high': [
-      '看到“很高”别慌，换一本就好。',
-      '高危不是绝症，是提醒。',
-      '这条榜单是帮你省时间的，不是添堵的。'
+      '分数很高也别哭，换一本就行。',
+      '这榜不是来添堵的，是来省你三个月的。',
+      '高危期刊不会消失，你的时间会。'
     ],
     '#/daily': [
-      '今天的动态我扫完了，你只看重点就行。',
-      '增停和新增，都在这儿了。'
+      '今天的增停我看完了，你只看结论就行。',
+      '刊会停，稿不会自己跑。'
     ],
     detail: [
-      '这本刊的脾气，我大概摸清了。',
-      '指标看三条就够：收录、发文量、风险分。',
-      '拿不准就先收藏，别急着投。'
+      '这本刊的脾气，我摸过一遍了。',
+      '看三条就够：收录、发文量、风险分，剩下都是玄学。',
+      '拿不准就先收藏——反正你也不会再看。'
     ]
   };
 
@@ -2196,7 +2197,7 @@ window.JLP_POSE={sit:"data:image/webp;base64,UklGRvBMAABXRUJQVlA4WAoAAAAQAAAAUwE
     lastQuipAt = Date.now();
     quipCount++;
     say(t, 7200);
-    act('wave', 2800);
+    act(randomPose(true), 2800);
   }
 
   function scheduleQuips(){
@@ -2209,7 +2210,7 @@ window.JLP_POSE={sit:"data:image/webp;base64,UklGRvBMAABXRUJQVlA4WAoAAAAQAAAAUwE
   }
 
   /* ---------- 闲置小动作 ---------- */
-  var IDLE = ['wave','peek','magnify','guide'];
+  var IDLE = ['wave','peek','magnify','guide','surprise','sit'];
   function scheduleIdle(){
     setInterval(function(){
       if(document.hidden) return;
@@ -2222,11 +2223,25 @@ window.JLP_POSE={sit:"data:image/webp;base64,UklGRvBMAABXRUJQVlA4WAoAAAAQAAAAUwE
   }
 
   /* ---------- 事件 ---------- */
+  var POSES = ['sit','wave','peek','magnify','surprise','guide'], lastActPose = '';
+  function randomPose(skipSit){
+    var cand = POSES.filter(function(p){
+      if(skipSit && p === 'sit') return false;
+      return p !== curPose && p !== lastActPose;
+    });
+    if(!cand.length) cand = POSES.filter(function(p){ return p !== curPose; });
+    var p = cand[Math.floor(Math.random() * cand.length)];
+    lastActPose = p;
+    return p;
+  }
+
   mas.addEventListener('click', function(e){
     e.stopPropagation();
     pop();
     if(panel.classList.contains('on')) closePanel();
     else openPanel();
+    /* 每点一次换一个动作：六姿态随机，且不与当前重复 */
+    act(randomPose(true), 2600);
   });
 
   panel.addEventListener('click', function(e){
@@ -2259,15 +2274,11 @@ window.JLP_POSE={sit:"data:image/webp;base64,UklGRvBMAABXRUJQVlA4WAoAAAAQAAAAUwE
   try{ saved = localStorage.getItem('ei_pet_role') || ''; }catch(e){}
   paintRole(saved || 'checker');
 
-  var seen = false;
-  try{ seen = sessionStorage.getItem('ei_pet_seen') === '1'; }catch(e){}
-  if(!seen){
-    setTimeout(function(){
-      say(ROLES[CUR].hello);
-      act('wave', 3000);
-      try{ sessionStorage.setItem('ei_pet_seen','1'); }catch(e){}
-    }, 2600);
-  }
+  /* 一进站就自报家门 */
+  setTimeout(function(){
+    say(ROLES[CUR].hello, 9000);
+    act('wave', 3200);
+  }, 850);
 
   scheduleQuips();
   scheduleIdle();
